@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INKA CORP - Dashboard</title>
+    <meta name="description" content="Sistema de gestión INKA CORP - Panel de administración">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/socios.css">
+    <link rel="stylesheet" href="css/solicitud_credito.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- jsPDF para generación de fichas PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- QRious para códigos QR -->
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+</head>
+
+<body>
+    <!-- Layout Principal -->
+    <div class="app-layout">
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Overlay para cerrar sidebar en móvil -->
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="https://i.ibb.co/3mC22Hc4/inka-corp.png" alt="INKA CORP Logo">
+                </div>
+                <div>
+                    <div class="sidebar-title">INKA CORP</div>
+                    <div class="sidebar-subtitle">Sistema de Gestión</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section-title">Navegación</div>
+
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#socios" class="nav-item" data-view="socios" data-module="socios">
+                    <i class="fas fa-users"></i>
+                    <span>Socios</span>
+                </a>
+
+                <a href="#solicitud_credito" class="nav-item" data-view="solicitud_credito"
+                    data-module="solicitud_credito">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Solicitud de Crédito</span>
+                </a>
+
+                <a href="#creditos" class="nav-item" data-view="creditos" data-module="creditos">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>Créditos</span>
+                </a>
+
+                <a href="#ahorros" class="nav-item" data-view="ahorros" data-module="ahorros">
+                    <i class="fas fa-piggy-bank"></i>
+                    <span>Ahorros</span>
+                </a>
+
+                <div class="nav-section-title" style="margin-top: 1rem;">Configuración</div>
+
+
+                <button id="theme-toggle" class="nav-item theme-toggle-btn" type="button">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                    <span id="theme-text">Tema Oscuro</span>
+                </button>
+            </nav>
+
+            <!-- Perfil de Usuario -->
+            <div class="user-profile">
+                <div id="user-avatar" class="user-avatar">U</div>
+                <div class="user-info">
+                    <div id="user-name" class="user-name">Usuario</div>
+                    <div id="user-role" class="user-role">Rol</div>
+                </div>
+                <button id="logout-btn" class="logout-btn" title="Cerrar Sesión">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main id="main-content" class="main-content">
+            <!-- El contenido dinámico se cargará aquí -->
+        </main>
+
+        <!-- Bottom Navigation (Solo Móvil) -->
+        <nav id="mobile-bottom-nav" class="mobile-bottom-nav">
+            <button class="bottom-nav-item active" data-view="dashboard">
+                <i class="fas fa-th-large"></i>
+                <span>Inicio</span>
+            </button>
+            <button class="bottom-nav-item" data-view="socios">
+                <i class="fas fa-users"></i>
+                <span>Socios</span>
+            </button>
+
+            <!-- Botón central FAB -->
+            <button id="fab-more" class="fab-more" aria-label="Más opciones">
+                <i class="fas fa-plus"></i>
+            </button>
+
+            <button class="bottom-nav-item" data-view="creditos">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>Créditos</span>
+            </button>
+            <button class="bottom-nav-item" data-view="ahorros">
+                <i class="fas fa-piggy-bank"></i>
+                <span>Ahorros</span>
+            </button>
+        </nav>
+
+        <!-- Menú Flotante (se muestra al hacer clic en FAB) -->
+        <div id="fab-menu-backdrop" class="fab-menu-backdrop"></div>
+        <div id="fab-menu" class="fab-menu">
+            <div class="fab-menu-header">
+                <span>Más Módulos</span>
+                <button id="fab-menu-close" class="fab-menu-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="fab-menu-items">
+                <button class="fab-menu-item" data-view="solicitud_credito">
+                    <div class="fab-menu-icon" style="background: rgba(242, 187, 58, 0.15);">
+                        <i class="fas fa-file-invoice-dollar" style="color: #D4AF37;"></i>
+                    </div>
+                    <span>Solicitud de Crédito</span>
+                </button>
+                <!-- Aquí puedes agregar más módulos en el futuro -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loader Global -->
+    <div id="app-loader" class="app-loader hidden">
+        <div class="app-loader-card">
+            <div class="app-loader-spinner"></div>
+            <div id="app-loader-text" class="app-loader-text">Cargando...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/modules/socios.js"></script>
+    <script src="js/modules/solicitud_credito.js"></script>
+    <script src="js/modules/creditos.js"></script>
+    <script src="js/modules/ahorros.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,732 @@
+<!-- Vista Dashboard - INKA CORP -->
+<div class="content-wrapper dashboard-wrapper">
+    <!-- Hero Section Mobile-First -->
+    <div class="dashboard-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="https://i.ibb.co/3mC22Hc4/inka-corp.png" alt="INKA CORP Logo">
+            </div>
+            <h1 class="hero-greeting" id="dashboard-greeting">Bienvenido a <span class="text-gold">INKA CORP</span></h1>
+            <p class="hero-subtitle">Panel de control y gestión financiera</p>
+        </div>
+
+        <!-- Quick Stats Row (más prominente) -->
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-value" id="dash-total-socios">-</span>
+                <span class="hero-stat-label">Socios</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-value" id="dash-creditos-activos">-</span>
+                <span class="hero-stat-label">Créditos</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat warning">
+                <span class="hero-stat-value" id="dash-porcentaje-mora-hero">0%</span>
+                <span class="hero-stat-label">Mora</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat highlight">
+                <span class="hero-stat-value" id="dash-cartera-total">$-</span>
+                <span class="hero-stat-label">Cartera</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas Detalladas -->
+    <div class="dashboard-stats">
+        <div class="stat-card-dashboard">
+            <div class="stat-icon-dash" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number" id="dash-total-socios-2">-</span>
+                <span class="stat-title">Total Socios</span>
+            </div>
+        </div>
+        <div class="stat-card-dashboard">
+            <div class="stat-icon-dash" style="background: rgba(16, 185, 129, 0.15); color: #10B981;">
+                <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number" id="dash-creditos-activos-2">-</span>
+                <span class="stat-title">Créditos Activos</span>
+            </div>
+        </div>
+        <div class="stat-card-dashboard">
+            <div class="stat-icon-dash" style="background: rgba(239, 68, 68, 0.15); color: #EF4444;">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number" id="dash-porcentaje-mora">-%</span>
+                <span class="stat-title">Porcentaje Mora</span>
+            </div>
+        </div>
+        <div class="stat-card-dashboard">
+            <div class="stat-icon-dash" style="background: rgba(139, 92, 246, 0.15); color: #8B5CF6;">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number" id="dash-cartera-total-2">$-</span>
+                <span class="stat-title">Cartera Total</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid de Módulos -->
+    <h2 class="section-header">
+        <i class="fas fa-th-large"></i>
+        Módulos del Sistema
+    </h2>
+    <div class="modules-grid">
+        <!-- Card: Socios -->
+        <div class="module-card" data-view="socios">
+            <div class="module-card-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="module-card-title">Socios</h3>
+            <p class="module-card-description">
+                Gestione la información de los socios, datos personales y documentos.
+            </p>
+            <div class="module-card-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+
+        <!-- Card: Solicitud de Crédito -->
+        <div class="module-card" data-view="solicitud_credito">
+            <div class="module-card-icon">
+                <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <h3 class="module-card-title">Solicitudes</h3>
+            <p class="module-card-description">
+                Administre solicitudes de crédito, revise y apruebe préstamos.
+            </p>
+            <div class="module-card-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+
+        <!-- Card: Créditos -->
+        <div class="module-card" data-view="creditos">
+            <div class="module-card-icon" style="background: rgba(16, 185, 129, 0.15);">
+                <i class="fas fa-hand-holding-usd" style="color: #10B981;"></i>
+            </div>
+            <h3 class="module-card-title">Créditos</h3>
+            <p class="module-card-description">
+                Gestione créditos activos, registre pagos y monitoree cuotas.
+            </p>
+            <div class="module-card-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+
+        <!-- Card: Ahorros Programados -->
+        <div class="module-card" data-view="ahorros">
+            <div class="module-card-icon" style="background: rgba(139, 92, 246, 0.15);">
+                <i class="fas fa-piggy-bank" style="color: #8B5CF6;"></i>
+            </div>
+            <h3 class="module-card-title">Ahorros</h3>
+            <p class="module-card-description">
+                Consulte y administre los ahorros programados de los socios.
+            </p>
+            <div class="module-card-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos Rápidos -->
+    <h2 class="section-header" style="margin-top: 2rem;">
+        <i class="fas fa-bolt"></i>
+        Acceso Rápido
+    </h2>
+    <div class="quick-access-grid">
+        <button class="quick-access-btn" onclick="loadView('solicitud_credito')">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nueva Solicitud</span>
+        </button>
+        <button class="quick-access-btn" onclick="loadView('creditos')">
+            <i class="fas fa-search-dollar"></i>
+            <span>Buscar Crédito</span>
+        </button>
+        <button class="quick-access-btn" onclick="loadView('socios')">
+            <i class="fas fa-user-plus"></i>
+            <span>Ver Socios</span>
+        </button>
+        <button class="quick-access-btn" onclick="loadView('ahorros')">
+            <i class="fas fa-coins"></i>
+            <span>Ver Ahorros</span>
+        </button>
+    </div>
+
+    <!-- Actividad Reciente -->
+    <div class="recent-activity" style="margin-top: 2rem;">
+        <h2 class="section-header">
+            <i class="fas fa-history"></i>
+            Próximos Vencimientos
+        </h2>
+        <div class="activity-list" id="proximos-vencimientos">
+            <div class="activity-empty">
+                <i class="fas fa-calendar-check"></i>
+                <p>Cargando próximos vencimientos...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Dashboard Stats */
+    .dashboard-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card-dashboard {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all var(--transition-fast);
+    }
+
+    .stat-card-dashboard:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+    }
+
+    .stat-icon-dash {
+        width: 50px;
+        height: 50px;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .stat-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .stat-title {
+        font-size: 0.75rem;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Section Header */
+    .section-header {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-header i {
+        color: var(--gold);
+    }
+
+    /* Modules Grid */
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+
+    .module-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .module-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .module-card-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(212, 175, 55, 0.15);
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .module-card-icon i {
+        font-size: 1.25rem;
+        color: var(--gold);
+    }
+
+    .module-card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .module-card-description {
+        font-size: 0.85rem;
+        color: var(--gray-400);
+        line-height: 1.4;
+        margin-bottom: 1rem;
+    }
+
+    .module-card-arrow {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        width: 32px;
+        height: 32px;
+        background: var(--gray-800);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray-400);
+        transition: all var(--transition-fast);
+    }
+
+    .module-card:hover .module-card-arrow {
+        background: var(--gold);
+        color: var(--primary);
+    }
+
+    /* Quick Access */
+    .quick-access-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .quick-access-btn {
+        background: var(--gray-800);
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        color: var(--text-primary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .quick-access-btn:hover {
+        background: rgba(212, 175, 55, 0.1);
+        border-color: var(--gold);
+        color: var(--gold);
+    }
+
+    .quick-access-btn i {
+        font-size: 1.25rem;
+    }
+
+    .quick-access-btn span {
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    /* Recent Activity */
+    .activity-list {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        overflow: hidden;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border-color);
+        transition: background var(--transition-fast);
+    }
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-item:hover {
+        background: rgba(212, 175, 55, 0.05);
+    }
+
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .activity-icon.warning {
+        background: rgba(245, 158, 11, 0.15);
+        color: #F59E0B;
+    }
+
+    .activity-icon.danger {
+        background: rgba(239, 68, 68, 0.15);
+        color: #EF4444;
+    }
+
+    .activity-icon.success {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10B981;
+    }
+
+    .activity-content {
+        flex: 1;
+    }
+
+    .activity-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+
+    .activity-subtitle {
+        font-size: 0.75rem;
+        color: var(--gray-400);
+    }
+
+    .activity-date {
+        font-size: 0.75rem;
+        color: var(--gray-500);
+        text-align: right;
+    }
+
+    .activity-empty {
+        padding: 2rem;
+        text-align: center;
+        color: var(--gray-400);
+    }
+
+    .activity-empty i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        opacity: 0.5;
+    }
+
+    /* ==========================================
+       DASHBOARD HERO SECTION
+       ========================================== */
+    .dashboard-wrapper {
+        padding: 0;
+    }
+
+    .dashboard-hero {
+        position: relative;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 0 0 1.5rem 1.5rem;
+        padding: 2rem 1.5rem;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: radial-gradient(circle at 20% 80%, rgba(242, 187, 58, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .hero-content {
+        position: relative;
+        text-align: center;
+        z-index: 1;
+    }
+
+    .hero-logo {
+        margin-bottom: 1rem;
+    }
+
+    .hero-logo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 1rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-greeting {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 0.375rem;
+    }
+
+    .hero-greeting .text-gold {
+        color: var(--gold);
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Hero Stats Row */
+    .hero-stats {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 0.875rem 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-stat {
+        flex: 1;
+        text-align: center;
+        padding: 0.25rem 0.25rem;
+    }
+
+    .hero-stat-divider {
+        width: 1px;
+        height: 35px;
+        background: rgba(255, 255, 255, 0.25);
+        flex-shrink: 0;
+    }
+
+    .hero-stat-value {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.2;
+    }
+
+    .hero-stat.highlight .hero-stat-value {
+        color: var(--gold);
+    }
+
+    .hero-stat.warning .hero-stat-value {
+        color: #FBBF24;
+    }
+
+    .hero-stat-label {
+        display: block;
+        font-size: 0.55rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    /* Hide detailed stats on mobile, show hero stats */
+    @media (max-width: 768px) {
+        .dashboard-stats {
+            display: none;
+        }
+    }
+
+    /* Show detailed stats on desktop */
+    @media (min-width: 769px) {
+        .dashboard-hero .hero-stats {
+            display: none;
+        }
+
+        .dashboard-wrapper {
+            padding: 2rem;
+        }
+
+        .dashboard-hero {
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-logo img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .hero-greeting {
+            font-size: 2rem;
+        }
+
+        .dashboard-stats {
+            display: grid;
+        }
+    }
+
+    /* ==========================================
+       RESPONSIVE - DASHBOARD
+       ========================================== */
+    @media (max-width: 768px) {
+        .welcome-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-logo img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .welcome-title {
+            font-size: 1.25rem;
+        }
+
+        .welcome-subtitle {
+            font-size: 0.8rem;
+        }
+
+        .dashboard-stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .stat-card-dashboard {
+            padding: 1rem;
+            flex-direction: column;
+            text-align: center;
+            gap: 0.5rem;
+        }
+
+        .stat-icon-dash {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+
+        .stat-number {
+            font-size: 1.25rem;
+        }
+
+        .stat-title {
+            font-size: 0.65rem;
+        }
+
+        .section-header {
+            font-size: 0.9rem;
+        }
+
+        .modules-section .modules-grid {
+            gap: 0.5rem;
+        }
+
+        .quick-access-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .quick-access-btn {
+            padding: 0.75rem;
+            min-height: 70px;
+        }
+
+        .quick-access-btn i {
+            font-size: 1rem;
+        }
+
+        .quick-access-btn span {
+            font-size: 0.7rem;
+        }
+
+        .activity-item {
+            padding: 0.75rem 1rem;
+            gap: 0.75rem;
+        }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .activity-icon i {
+            font-size: 0.875rem;
+        }
+
+        .activity-title {
+            font-size: 0.85rem;
+        }
+
+        .activity-subtitle {
+            font-size: 0.7rem;
+        }
+
+        .activity-date {
+            font-size: 0.7rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .welcome-logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .welcome-title {
+            font-size: 1.1rem;
+        }
+
+        .dashboard-stats {
+            gap: 0.375rem;
+        }
+
+        .stat-card-dashboard {
+            padding: 0.75rem;
+        }
+
+        .stat-icon-dash {
+            width: 32px;
+            height: 32px;
+            font-size: 0.875rem;
+        }
+
+        .stat-number {
+            font-size: 1.1rem;
+        }
+
+        .quick-access-btn {
+            min-height: 60px;
+            padding: 0.5rem;
+        }
+
+        .activity-item {
+            padding: 0.625rem 0.75rem;
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+        }
+    }
+</style>

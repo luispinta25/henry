@@ -1,0 +1,618 @@
+<!-- Vista Ahorros Programados - INKA CORP -->
+<div class="content-wrapper">
+    <!-- Header del Módulo -->
+    <div class="module-header">
+        <h1 class="module-title">
+            <i class="fas fa-piggy-bank"></i>
+            Ahorros Programados
+        </h1>
+        <p class="module-subtitle">Consulte y administre los ahorros de los socios</p>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="ahorro-stats-grid">
+        <div class="ahorro-stat-card">
+            <div class="ahorro-stat-icon" style="background: rgba(139, 92, 246, 0.15); color: #8B5CF6;">
+                <i class="fas fa-coins"></i>
+            </div>
+            <div class="ahorro-stat-content">
+                <span class="ahorro-stat-value" id="stat-total-programado">$0.00</span>
+                <span class="ahorro-stat-label">Total Programado</span>
+            </div>
+        </div>
+        <div class="ahorro-stat-card">
+            <div class="ahorro-stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10B981;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="ahorro-stat-content">
+                <span class="ahorro-stat-value" id="stat-total-acumulado">$0.00</span>
+                <span class="ahorro-stat-label">Acumulado</span>
+            </div>
+        </div>
+        <div class="ahorro-stat-card">
+            <div class="ahorro-stat-icon" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;">
+                <i class="fas fa-undo"></i>
+            </div>
+            <div class="ahorro-stat-content">
+                <span class="ahorro-stat-value" id="stat-total-devuelto">$0.00</span>
+                <span class="ahorro-stat-label">Devuelto</span>
+            </div>
+        </div>
+        <div class="ahorro-stat-card">
+            <div class="ahorro-stat-icon" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <div class="ahorro-stat-content">
+                <span class="ahorro-stat-value" id="stat-total-pendiente">$0.00</span>
+                <span class="ahorro-stat-label">Pendiente</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="ahorro-filters">
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="">Todos</button>
+            <button class="filter-tab" data-filter="PENDIENTE">Pendientes</button>
+            <button class="filter-tab" data-filter="ACUMULADO">Acumulados</button>
+            <button class="filter-tab" data-filter="DEVUELTO">Devueltos</button>
+        </div>
+        <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-ahorros" class="search-input"
+                placeholder="Buscar por código de crédito o socio...">
+        </div>
+    </div>
+
+    <!-- Tabla de Ahorros por Crédito -->
+    <div class="table-container">
+        <div class="table-header">
+            <h3 class="table-title">Resumen de Ahorros por Crédito</h3>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código Crédito</th>
+                        <th>Socio</th>
+                        <th>Ahorro/Cuota</th>
+                        <th>Total Programado</th>
+                        <th>Acumulado</th>
+                        <th>Estado Crédito</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="ahorros-table-body">
+                    <tr>
+                        <td colspan="7" class="text-center" style="padding: 3rem;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--gold);"></i>
+                            <p style="margin-top: 1rem; color: var(--gray-400);">Cargando ahorros...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mensaje cuando no hay resultados -->
+    <div id="ahorros-empty" class="hidden" style="text-align: center; padding: 3rem;">
+        <i class="fas fa-piggy-bank" style="font-size: 3rem; color: var(--gray-600); margin-bottom: 1rem;"></i>
+        <p style="color: var(--gray-400);">No se encontraron registros de ahorro</p>
+    </div>
+</div>
+
+<!-- Modal Detalle Ahorro -->
+<div id="detalle-ahorro-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 800px; max-height: 90vh;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
+            <h2 class="modal-title" style="color: white;">
+                <i class="fas fa-piggy-bank"></i>
+                <span id="modal-ahorro-titulo">Detalle de Ahorro</span>
+            </h2>
+            <button class="modal-close" data-close-modal>
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" style="overflow-y: auto; max-height: 70vh;">
+            <!-- Info del Crédito -->
+            <div class="ahorro-detail-section">
+                <h3 class="section-title"><i class="fas fa-file-invoice"></i> Información del Crédito</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Código</label>
+                        <span id="det-ahorro-codigo">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Socio</label>
+                        <span id="det-ahorro-socio">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Estado</label>
+                        <span id="det-ahorro-estado" class="badge">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de Ahorro -->
+            <div class="ahorro-detail-section">
+                <h3 class="section-title"><i class="fas fa-chart-pie"></i> Resumen de Ahorro</h3>
+                <div class="ahorro-resumen-cards">
+                    <div class="ahorro-resumen-card">
+                        <span class="ahorro-resumen-label">Total Programado</span>
+                        <span class="ahorro-resumen-value" id="det-ahorro-total">$0.00</span>
+                    </div>
+                    <div class="ahorro-resumen-card success">
+                        <span class="ahorro-resumen-label">Acumulado</span>
+                        <span class="ahorro-resumen-value" id="det-ahorro-acumulado">$0.00</span>
+                    </div>
+                    <div class="ahorro-resumen-card">
+                        <span class="ahorro-resumen-label">Pendiente</span>
+                        <span class="ahorro-resumen-value" id="det-ahorro-pendiente">$0.00</span>
+                    </div>
+                </div>
+                <div class="ahorro-progress">
+                    <div class="ahorro-progress-header">
+                        <span>Progreso de ahorro</span>
+                        <span id="det-ahorro-pct">0%</span>
+                    </div>
+                    <div class="ahorro-progress-bar">
+                        <div class="ahorro-progress-fill" id="det-ahorro-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla detalle por cuota -->
+            <div class="ahorro-detail-section">
+                <h3 class="section-title"><i class="fas fa-list"></i> Detalle por Cuota</h3>
+                <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                    <table class="ahorro-detail-table">
+                        <thead>
+                            <tr>
+                                <th>Cuota</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                                <th>Fecha Devolución</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ahorro-detalle-body">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-close-modal>Cerrar</button>
+            <button id="btn-devolver-ahorro" class="btn btn-purple" style="display: none;">
+                <i class="fas fa-undo"></i>
+                Registrar Devolución
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Devolver Ahorro -->
+<div id="devolver-ahorro-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 450px;">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <i class="fas fa-undo"></i>
+                Devolver Ahorro
+            </h2>
+            <button class="modal-close" data-close-modal>
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="devolucion-info">
+                <p>Se devolverá el ahorro acumulado al socio:</p>
+                <div class="devolucion-monto" id="devolucion-monto">$0.00</div>
+                <p class="text-muted" id="devolucion-socio">Socio: -</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Observaciones</label>
+                <textarea id="devolucion-observacion" class="form-input" rows="3"
+                    placeholder="Motivo de la devolución..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-close-modal>Cancelar</button>
+            <button id="btn-confirmar-devolucion" class="btn btn-purple">
+                <i class="fas fa-check"></i>
+                Confirmar Devolución
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Stats Grid */
+    .ahorro-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .ahorro-stat-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .ahorro-stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .ahorro-stat-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ahorro-stat-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .ahorro-stat-label {
+        font-size: 0.7rem;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Filters */
+    .ahorro-filters {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 0.5rem 1rem;
+        background: var(--gray-800);
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        color: var(--gray-400);
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .filter-tab:hover {
+        border-color: var(--border-color-hover);
+        color: var(--white);
+    }
+
+    .filter-tab.active {
+        background: rgba(139, 92, 246, 0.15);
+        border-color: #8B5CF6;
+        color: #8B5CF6;
+    }
+
+    /* Detail Section */
+    .ahorro-detail-section {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #8B5CF6;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .detail-item label {
+        font-size: 0.75rem;
+        color: var(--gray-400);
+        text-transform: uppercase;
+    }
+
+    .detail-item span {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    /* Resumen Cards */
+    .ahorro-resumen-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .ahorro-resumen-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .ahorro-resumen-card.success {
+        background: rgba(16, 185, 129, 0.1);
+        border-color: #10B981;
+    }
+
+    .ahorro-resumen-label {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+    }
+
+    .ahorro-resumen-value {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .ahorro-resumen-card.success .ahorro-resumen-value {
+        color: #10B981;
+    }
+
+    /* Progress */
+    .ahorro-progress {
+        margin-top: 1rem;
+    }
+
+    .ahorro-progress-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--gray-400);
+        margin-bottom: 0.5rem;
+    }
+
+    .ahorro-progress-bar {
+        height: 10px;
+        background: var(--gray-700);
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .ahorro-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #8B5CF6 0%, #A78BFA 100%);
+        border-radius: 5px;
+        transition: width 0.3s ease;
+    }
+
+    /* Badges */
+    .badge-pendiente {
+        background: rgba(245, 158, 11, 0.15);
+        color: #F59E0B;
+    }
+
+    .badge-acumulado {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10B981;
+    }
+
+    .badge-devuelto {
+        background: rgba(59, 130, 246, 0.15);
+        color: #3B82F6;
+    }
+
+    .badge-activo {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10B981;
+    }
+
+    .badge-cancelado {
+        background: rgba(107, 114, 128, 0.15);
+        color: #9CA3AF;
+    }
+
+    /* Buttons */
+    .btn-purple {
+        background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-purple:hover {
+        background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+    }
+
+    .btn-ver-ahorro {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.8rem;
+        background: rgba(139, 92, 246, 0.15);
+        color: #8B5CF6;
+        border: 1px solid #8B5CF6;
+        border-radius: 0.35rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .btn-ver-ahorro:hover {
+        background: #8B5CF6;
+        color: white;
+    }
+
+    /* Devolucion */
+    .devolucion-info {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--bg-secondary);
+        border-radius: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .devolucion-monto {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #8B5CF6;
+        margin: 0.5rem 0;
+    }
+
+    .text-muted {
+        color: var(--gray-400);
+        font-size: 0.9rem;
+    }
+
+    /* Table */
+    .ahorro-detail-table th {
+        position: sticky;
+        top: 0;
+        background: var(--card-bg);
+    }
+
+    /* ==========================================
+       RESPONSIVE - AHORROS
+       ========================================== */
+    @media (max-width: 768px) {
+        .ahorro-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .ahorro-stat-card {
+            padding: 0.875rem;
+            flex-direction: column;
+            text-align: center;
+            gap: 0.5rem;
+        }
+
+        .ahorro-stat-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+
+        .ahorro-stat-value {
+            font-size: 1.1rem;
+        }
+
+        .ahorro-stat-label {
+            font-size: 0.65rem;
+        }
+
+        .ahorro-filters {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .filter-tabs {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-tab {
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        .search-wrapper {
+            width: 100%;
+        }
+
+        .table-responsive {
+            margin: 0 -1rem;
+            padding: 0 0.5rem;
+        }
+
+        /* Modal responsive */
+        .modal-card {
+            max-width: 100% !important;
+            max-height: 100vh !important;
+            border-radius: 0;
+        }
+
+        .ahorro-detail-section {
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .ahorro-resumen-cards {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .ahorro-resumen-card {
+            padding: 0.75rem;
+        }
+
+        .ahorro-resumen-value {
+            font-size: 1.1rem;
+        }
+
+        .devolucion-monto {
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .ahorro-stats-grid {
+            gap: 0.375rem;
+        }
+
+        .ahorro-stat-card {
+            padding: 0.75rem;
+        }
+
+        .ahorro-stat-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 0.875rem;
+        }
+
+        .ahorro-stat-value {
+            font-size: 1rem;
+        }
+    }
+</style>

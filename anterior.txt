@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Crédito - INKA CORP</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            /* CAMBIO: Fondo con gradiente sutil */
+            background: linear-gradient(to bottom right, #f0f4f8, #e6eafc);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2em 1em; /* Añadido padding vertical */
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #fff;
+            padding: 2.5em; /* Aumentado el padding */
+            border-radius: 15px; /* Bordes más redondeados */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* --- NUEVO: ESTILOS PARA EL HEADER CON LOGO --- */
+        .header-logo {
+            text-align: center;
+            margin-bottom: 2em;
+        }
+        .header-logo img {
+            max-height: 80px; /* Ajusta el tamaño del logo */
+            margin-bottom: 0.5em;
+        }
+        .header-logo h2 {
+            margin: 0;
+            color: #1a5276; /* Azul corporativo oscuro */
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        /* --- FIN DE NUEVOS ESTILOS --- */
+        
+        h1, h2.section-title {
+            color: #34495e; /* Tono pizarra oscuro */
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 1.5em;
+            font-weight: 300; /* Tipografía más ligera y moderna */
+        }
+        h1 {
+            font-size: 1.5em;
+            padding-bottom: 0.5em;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .form-group {
+            margin-bottom: 1.2em;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 0.8em;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2471a3;
+            box-shadow: 0 0 0 3px rgba(36, 113, 163, 0.2);
+        }
+        button {
+            width: 100%;
+            padding: 1em;
+            /* CAMBIO: Nuevo color de botón */
+            background-color: #1a5276; 
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            /* CAMBIO: Efecto hover mejorado */
+            background-color: #2471a3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        #results, #amortization-section {
+            margin-top: 2.5em;
+            padding-top: 2em;
+            border-top: 2px solid #f0f0f0;
+        }
+        #results p {
+            background-color: #f8f9fa;
+            padding: 1em;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8em;
+            border-left: 4px solid #1a5276; /* Acento de color */
+        }
+        #results p span {
+            font-weight: 600;
+            color: #1a5276; /* Color del resultado */
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1em;
+        }
+        th, td {
+            padding: 0.8em;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: 600;
+        }
+        td {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+        /* --- NUEVO: ESTILOS PARA EL LOGO DEL FOOTER --- */
+        .footer-logo-container {
+            text-align: center;
+            margin-top: 2.5em;
+            padding-top: 2em;
+            border-top: 2px solid #f0f0f0;
+        }
+        .footer-logo-container img {
+            max-height: 60px; /* Un poco más pequeño que el del header */
+            opacity: 0.7; /* Más sutil */
+        }
+        /* --- FIN DE NUEVOS ESTILOS --- */
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- === INICIO: LOGO Y NOMBRE DE LA CORPORACIÓN === -->
+    <div class="header-logo">
+        <img src="inka.png" alt="Logo INKA CORP">
+        <h2>INKA CORP</h2>
+    </div>
+    <!-- === FIN: LOGO Y NOMBRE DE LA CORPORACIÓN === -->
+    
+    <h1>Simulador de Crédito Pre-aprobación</h1>
+
+    <form id="credit-form">
+        <div class="form-group">
+            <label for="capital">Monto del Capital ($)</label>
+            <input type="number" id="capital" placeholder="Ej: 2500" required>
+        </div>
+        <div class="form-group">
+            <label for="fechaPrestamo">Fecha del Préstamo</label>
+            <input type="date" id="fechaPrestamo" required>
+        </div>
+        <div class="form-group">
+            <label for="plazo">Plazo (en meses)</label>
+            <input type="number" id="plazo" placeholder="Ej: 12" required>
+        </div>
+        <div class="form-group">
+            <label for="interes">Interés Mensual (%)</label>
+            <input type="number" id="interes" placeholder="Ej: 1.5 para 1.5%" step="0.01" required>
+        </div>
+        <button type="button" id="calculateBtn">Calcular Pre-aprobación</button>
+    </form>
+
+    <div id="results" style="display: none;">
+        <h2 class="section-title">Resumen del Crédito</h2>
+        <p>Cuota Mensual Fija (redondeada): <span id="resultMensual"></span></p>
+        <p>Monto Total a Pagar (real): <span id="resultTotalPagar"></span></p>
+        <hr>
+        <p>Interés Total (calculado por día): <span id="resultInteresTotal"></span></p>
+        <p>Gastos Administrativos: <span id="resultGastos"></span></p>
+        <hr>
+        <p>Fecha Base del Cálculo: <span id="resultFechaBase"></span></p>
+        <p>Fecha del Primer Pago: <span id="resultPrimerPago"></span></p>
+        <p>Fecha de Fin de Crédito: <span id="resultFinCredito"></span></p>
+        <p>Duración (base del interés): <span id="resultDiasPasados"></span></p>
+    </div>
+
+    <div id="amortization-section" style="display: none;">
+        <h2 class="section-title">Tabla de Amortización INKA CORP</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Fecha Pago</th>
+                        <th>Cuota Fija</th>
+                        <th>Capital</th>
+                        <th>Interés</th>
+                        <th>Gastos Adm.</th>
+                        <th>Saldo Pendiente</th>
+                    </tr>
+                </thead>
+                <tbody id="amortization-table-body">
+                    <!-- Las filas se generarán aquí con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- === INICIO: LOGO AL FINAL DE LA PÁGINA === -->
+    <div class="footer-logo-container" id="footer-logo" style="display: none;">
+        <img src="inka.png" alt="Logo INKA CORP">
+    </div>
+    <!-- === FIN: LOGO AL FINAL DE LA PÁGINA === -->
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const calculateBtn = document.getElementById('calculateBtn');
+
+    calculateBtn.addEventListener('click', () => {
+        const capital = parseFloat(document.getElementById('capital').value);
+        const fechaPrestamoStr = document.getElementById('fechaPrestamo').value;
+        const plazo = parseInt(document.getElementById('plazo').value);
+        const interesMensualPorcentaje = parseFloat(document.getElementById('interes').value);
+
+        if (!capital || !fechaPrestamoStr || !plazo || isNaN(interesMensualPorcentaje)) {
+            alert('Por favor, completa todos los campos correctamente.');
+            return;
+        }
+        
+        const formatCurrency = (value) => new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(value);
+        const formatDate = (date) => date.toLocaleDateString('es-EC', { timeZone: 'UTC', day: '2-digit', month: 'long', year: 'numeric' });
+
+        const fechaPrestamoParts = fechaPrestamoStr.split('-').map(Number);
+        const fechaPrestamo = new Date(Date.UTC(fechaPrestamoParts[0], fechaPrestamoParts[1] - 1, fechaPrestamoParts[2]));
+        const fechaBase = new Date(fechaPrestamo.getTime());
+        if (fechaBase.getUTCDate() <= 17) {
+            fechaBase.setUTCDate(15);
+        } else {
+            fechaBase.setUTCMonth(fechaBase.getUTCMonth() + 1);
+            fechaBase.setUTCDate(15);
+        }
+        const finCredito = new Date(fechaBase.getTime());
+        finCredito.setUTCMonth(finCredito.getUTCMonth() + plazo);
+        const unDiaEnMilisegundos = 1000 * 60 * 60 * 24;
+        const diasPasados = Math.round((finCredito.getTime() - fechaPrestamo.getTime()) / unDiaEnMilisegundos);
+        const fechaPrimerPago = new Date(fechaBase.getTime());
+        fechaPrimerPago.setUTCMonth(fechaPrimerPago.getUTCMonth() + 1);
+        let gastosAdministrativos = 0;
+        if (capital < 5000) {
+            gastosAdministrativos = capital * 0.038;
+        } else if (capital >= 5000 && capital < 20000) {
+            gastosAdministrativos = capital * 0.023;
+        } else {
+            gastosAdministrativos = capital * 0.018;
+        }
+        const interesMensualDecimal = interesMensualPorcentaje / 100;
+        const tasaAnual = interesMensualDecimal * 12;
+        const tasaDiaria = tasaAnual / 365;
+        const totalInteres = capital * tasaDiaria * diasPasados;
+        const totalPagarTeorico = capital + totalInteres + gastosAdministrativos;
+        const pagoMensualCalculado = totalPagarTeorico / plazo;
+        const pagoMensualFinal = Math.ceil(pagoMensualCalculado);
+        
+        const totalRealPagado = generateAmortizationTable(capital, plazo, fechaPrimerPago, pagoMensualFinal, gastosAdministrativos, totalInteres, formatCurrency, formatDate);
+
+        const resultsDiv = document.getElementById('results');
+        document.getElementById('resultMensual').textContent = formatCurrency(pagoMensualFinal);
+        document.getElementById('resultTotalPagar').textContent = formatCurrency(totalRealPagado);
+        document.getElementById('resultInteresTotal').textContent = formatCurrency(totalInteres);
+        document.getElementById('resultGastos').textContent = formatCurrency(gastosAdministrativos);
+        document.getElementById('resultFechaBase').textContent = formatDate(fechaBase);
+        document.getElementById('resultPrimerPago').textContent = formatDate(fechaPrimerPago);
+        document.getElementById('resultFinCredito').textContent = formatDate(finCredito);
+        document.getElementById('resultDiasPasados').textContent = `${diasPasados} días`;
+        resultsDiv.style.display = 'block';
+
+        // === CAMBIO: Mostrar el logo del footer al calcular ===
+        document.getElementById('footer-logo').style.display = 'block';
+    });
+    
+    function generateAmortizationTable(capital, plazo, primeraFechaPago, cuotaMensual, gastosTotales, interesTotal, formatCurrency, formatDate) {
+        const tableBody = document.getElementById('amortization-table-body');
+        tableBody.innerHTML = '';
+        let saldoPendiente = capital;
+        const gastosPorCuota = gastosTotales / plazo;
+        const sumOfDigits = plazo * (plazo + 1) / 2;
+        let interesAcumulado = 0;
+        let totalPagadoReal = 0;
+        for (let i = 1; i <= plazo; i++) {
+            let cuotaDeEsteMes = cuotaMensual;
+            const interesDelMes = (sumOfDigits > 0) ? interesTotal * ((plazo - i + 1) / sumOfDigits) : 0;
+            interesAcumulado += interesDelMes;
+            let capitalPagado = cuotaDeEsteMes - interesDelMes - gastosPorCuota;
+            if (i === plazo) {
+                const interesRestante = interesTotal - (interesAcumulado - interesDelMes);
+                capitalPagado = saldoPendiente;
+                cuotaDeEsteMes = capitalPagado + interesRestante + gastosPorCuota;
+            }
+            saldoPendiente -= capitalPagado;
+            if (saldoPendiente < 0.01) saldoPendiente = 0;
+            totalPagadoReal += cuotaDeEsteMes;
+            const fechaDePago = new Date(primeraFechaPago.getTime());
+            fechaDePago.setUTCMonth(primeraFechaPago.getUTCMonth() + i - 1);
+            const row = `
+                <tr>
+                    <td>${i}</td>
+                    <td>${formatDate(fechaDePago)}</td>
+                    <td>${formatCurrency(cuotaDeEsteMes)}</td>
+                    <td>${formatCurrency(capitalPagado)}</td>
+                    <td>${formatCurrency(interesDelMes)}</td>
+                    <td>${formatCurrency(gastosPorCuota)}</td>
+                    <td><strong>${formatCurrency(saldoPendiente)}</strong></td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+        }
+        document.getElementById('amortization-section').style.display = 'block';
+        return totalPagadoReal;
+    }
+});
+</script>
+
+</body>
+</html>

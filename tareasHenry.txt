@@ -1,0 +1,11 @@
+Por favor, cambiar totalmente el branding incluyendo colores, tipografia, etc.  todo debe verse corporativo.
+
+También, 
+necesito que esté puesto el logo via link directo y la informacion de los socios de la mejor manera posible.
+
+Por favor, organizar botones de edición, modales para visualizar de la mejor manera posible.
+
+Por favor, avanzar en el modulo de socios sin tocar el módulo de solicitudes
+
+algo que es improtante que tenga el modulo socios es que genere una ficha del socio en pdf incluyendo las fotografias
+recuerda que son url por lo que debe cargar desde url usa blibliotecas como js2pdf para hacerlo

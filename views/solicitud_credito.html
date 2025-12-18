@@ -1,0 +1,599 @@
+<!-- Vista Solicitud de Crédito - INKA CORP -->
+<div class="content-wrapper">
+    <!-- Header del Módulo -->
+    <div class="module-header">
+        <h1 class="module-title">
+            <i class="fas fa-file-invoice-dollar"></i>
+            Solicitud de Crédito
+        </h1>
+        <p class="module-subtitle">Gestione las solicitudes de crédito de los socios</p>
+    </div>
+
+    <!-- Acciones Principales -->
+    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <button id="btn-nueva-solicitud" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Nueva Solicitud
+        </button>
+    </div>
+
+    <!-- Filtros de Estado -->
+    <div class="estado-tabs" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <button class="estado-tab active" data-estado="">
+            <span>Todas</span>
+            <span id="count-all" class="estado-count">0</span>
+        </button>
+        <button class="estado-tab" data-estado="PENDIENTE">
+            <span>Pendientes</span>
+            <span id="count-pendiente" class="estado-count">0</span>
+        </button>
+        <button class="estado-tab" data-estado="APROBADA">
+            <span>Aprobadas</span>
+            <span id="count-aprobada" class="estado-count">0</span>
+        </button>
+        <button class="estado-tab" data-estado="COLOCADA">
+            <span>Colocadas</span>
+            <span id="count-colocada" class="estado-count">0</span>
+        </button>
+        <button class="estado-tab" data-estado="ANULADA">
+            <span>Anuladas</span>
+            <span id="count-anulada" class="estado-count">0</span>
+        </button>
+    </div>
+
+    <!-- Tabla de Solicitudes -->
+    <div class="table-container">
+        <div class="table-header">
+            <h3 class="table-title">Solicitudes de Crédito</h3>
+            <div class="table-actions">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-solicitudes" class="search-input"
+                        placeholder="Buscar por nombre o cédula...">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive" style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha de Solicitud</th>
+                        <th>Nombre del Socio</th>
+                        <th>Cédula</th>
+                        <th>Monto Solicitado</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="solicitudes-table-body">
+                    <tr>
+                        <td colspan="6" class="text-center" style="padding: 3rem;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--gold);"></i>
+                            <p style="margin-top: 1rem; color: var(--gray-400);">Cargando solicitudes...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mensaje cuando no hay resultados -->
+    <div id="solicitudes-empty" class="hidden" style="text-align: center; padding: 3rem;">
+        <i class="fas fa-file-circle-xmark" style="font-size: 3rem; color: var(--gray-600); margin-bottom: 1rem;"></i>
+        <p style="color: var(--gray-400);">No se encontraron solicitudes</p>
+    </div>
+
+    <!-- Mensaje de estado -->
+    <div id="solicitudes-message" class="inline-message hidden"></div>
+</div>
+
+<!-- Modal Nueva/Editar Solicitud -->
+<div id="solicitud-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 900px; max-height: 90vh;">
+        <div class="modal-header">
+            <h2 class="modal-title" id="solicitud-modal-title">Nueva Solicitud de Crédito</h2>
+            <button class="modal-close" data-close-modal>
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" style="overflow-y: auto;">
+            <form id="solicitud-form">
+                <!-- Datos del Solicitante -->
+                <h4 style="color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-user"></i> Datos del Solicitante
+                </h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo *</label>
+                        <input type="text" id="form-nombre" class="form-input" placeholder="Nombre del socio" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cédula *</label>
+                        <input type="text" id="form-cedula" class="form-input" placeholder="Número de cédula" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">WhatsApp *</label>
+                        <input type="text" id="form-whatsapp" class="form-input" placeholder="Número de WhatsApp"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">País de Residencia</label>
+                        <input type="text" id="form-pais" class="form-input" placeholder="País de residencia"
+                            value="Ecuador">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dirección *</label>
+                    <textarea id="form-direccion" class="form-textarea" placeholder="Dirección completa" rows="2"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estado Civil</label>
+                    <select id="form-estado-civil" class="form-select">
+                        <option value="">Seleccione...</option>
+                        <option value="SOLTERO">Soltero(a)</option>
+                        <option value="CASADO">Casado(a)</option>
+                        <option value="DIVORCIADO">Divorciado(a)</option>
+                        <option value="VIUDO">Viudo(a)</option>
+                        <option value="UNION_LIBRE">Unión Libre</option>
+                    </select>
+                </div>
+
+                <!-- Datos del Cónyuge -->
+                <div id="form-conyuge-section" class="hidden"
+                    style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <h4
+                        style="color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-ring"></i> Datos del Cónyuge
+                    </h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nombre del Cónyuge</label>
+                            <input type="text" id="form-nombre-conyuge" class="form-input"
+                                placeholder="Nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">País de Residencia (Cónyuge)</label>
+                            <input type="text" id="form-pais-conyuge" class="form-input"
+                                placeholder="País de residencia">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">WhatsApp del Cónyuge</label>
+                            <input type="text" id="form-whatsapp-conyuge" class="form-input"
+                                placeholder="Número de WhatsApp">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Referencia Personal -->
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <h4
+                        style="color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-user-check"></i> Referencia Personal
+                    </h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nombre de Referencia *</label>
+                            <input type="text" id="form-nombre-referencia" class="form-input"
+                                placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">WhatsApp de Referencia *</label>
+                            <input type="text" id="form-whatsapp-referencia" class="form-input"
+                                placeholder="Número de WhatsApp" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bienes -->
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <h4
+                        style="color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-building"></i> Bienes como Garantía
+                    </h4>
+                    <div class="form-group">
+                        <label class="form-label">Descripción del Bien</label>
+                        <textarea id="form-bien" class="form-textarea"
+                            placeholder="Describa el bien que ofrece como garantía" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <!-- Monto del Crédito -->
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <h4
+                        style="color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-dollar-sign"></i> Información del Crédito
+                    </h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Monto Solicitado (USD) *</label>
+                            <input type="number" id="form-monto" class="form-input" placeholder="0.00" step="0.01"
+                                min="0" required>
+                        </div>
+                        <div class="form-group" id="form-estado-group" style="display: none;">
+                            <label class="form-label">Estado de la Solicitud</label>
+                            <select id="form-estado" class="form-select">
+                                <option value="PENDIENTE">Pendiente</option>
+                                <option value="APROBADA">Aprobada</option>
+                                <option value="COLOCADA">Colocada</option>
+                                <option value="ANULADA">Anulada</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="solicitud-form-message" class="inline-message hidden"></div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-close-modal>Cancelar</button>
+            <button id="btn-guardar-solicitud" class="btn btn-primary">
+                <i class="fas fa-save"></i>
+                Guardar Solicitud
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Solicitud -->
+<div id="ver-solicitud-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 800px;">
+        <div class="modal-header">
+            <h2 class="modal-title">Detalle de Solicitud</h2>
+            <button class="modal-close" data-close-modal>
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="ver-solicitud-content">
+            <!-- Contenido dinámico -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-close-modal>Cerrar</button>
+            <button id="btn-generar-pdf" class="btn btn-info">
+                <i class="fas fa-file-pdf"></i>
+                Generar PDF
+            </button>
+            <button id="btn-conceder-credito" class="btn btn-success" style="display: none;">
+                <i class="fas fa-hand-holding-usd"></i>
+                Conceder Crédito
+            </button>
+            <button id="btn-editar-estado" class="btn btn-primary" style="display: none;">
+                <i class="fas fa-edit"></i>
+                Cambiar Estado
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Conceder Crédito -->
+<div id="conceder-credito-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" style="max-width: 900px; max-height: 95vh;">
+        <div class="modal-header"
+            style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
+            <h2 class="modal-title" style="color: var(--gold);">
+                <i class="fas fa-hand-holding-usd"></i>
+                Conceder Crédito
+            </h2>
+            <button class="modal-close" data-close-modal>
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" style="overflow-y: auto; max-height: 70vh;">
+            <!-- Info del Socio -->
+            <div class="credito-section">
+                <h3 class="section-title"><i class="fas fa-user"></i> Información del Socio</h3>
+                <div class="credito-info-grid">
+                    <div class="credito-info-item">
+                        <label>Nombre</label>
+                        <span id="credito-nombre-socio">-</span>
+                    </div>
+                    <div class="credito-info-item">
+                        <label>Cédula</label>
+                        <span id="credito-cedula-socio">-</span>
+                    </div>
+                    <div class="credito-info-item">
+                        <label>Estado Socio</label>
+                        <span id="credito-estado-socio" class="badge">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario del Crédito -->
+            <form id="form-conceder-credito">
+                <div class="credito-section">
+                    <h3 class="section-title"><i class="fas fa-coins"></i> Datos del Crédito</h3>
+                    <div class="form-grid-credito">
+                        <div class="form-group">
+                            <label class="form-label required">Capital a Otorgar ($)</label>
+                            <input type="number" id="credito-capital" class="form-input" min="100" step="100" required>
+                            <small class="form-hint">Monto solicitado: <span id="monto-solicitado">$0</span></small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Tasa Interés Mensual (%)</label>
+                            <input type="number" id="credito-interes" class="form-input" value="2" min="0.1" max="10"
+                                step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Plazo (meses)</label>
+                            <select id="credito-plazo" class="form-select" required>
+                                <option value="6">6 meses</option>
+                                <option value="12" selected>12 meses</option>
+                                <option value="18">18 meses</option>
+                                <option value="24">24 meses</option>
+                                <option value="36">36 meses</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Día de Pago</label>
+                            <select id="credito-dia-pago" class="form-select" required>
+                                <option value="10">Día 10 de cada mes</option>
+                                <option value="15" selected>Día 15 de cada mes</option>
+                                <option value="20">Día 20 de cada mes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Fecha de Desembolso</label>
+                            <input type="date" id="credito-fecha-desembolso" class="form-input" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Calculado -->
+                <div class="credito-section">
+                    <h3 class="section-title"><i class="fas fa-calculator"></i> Resumen del Crédito</h3>
+                    <div class="credito-resumen-grid">
+                        <div class="resumen-card">
+                            <span class="resumen-label">Gastos Administrativos</span>
+                            <span class="resumen-value" id="calc-gastos">$0.00</span>
+                        </div>
+                        <div class="resumen-card">
+                            <span class="resumen-label">Total Intereses</span>
+                            <span class="resumen-value" id="calc-intereses">$0.00</span>
+                        </div>
+                        <div class="resumen-card">
+                            <span class="resumen-label">Días Totales</span>
+                            <span class="resumen-value" id="calc-dias">0</span>
+                        </div>
+                        <div class="resumen-card highlight">
+                            <span class="resumen-label">Cuota Mensual</span>
+                            <span class="resumen-value" id="calc-cuota">$0.00</span>
+                        </div>
+                        <div class="resumen-card highlight">
+                            <span class="resumen-label">Ahorro Programado/Cuota</span>
+                            <span class="resumen-value" id="calc-ahorro">$0.00</span>
+                        </div>
+                        <div class="resumen-card highlight">
+                            <span class="resumen-label">Cuota Total (con ahorro)</span>
+                            <span class="resumen-value" id="calc-cuota-total">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="alert alert-info" style="margin-top: 1rem;">
+                        <i class="fas fa-info-circle"></i>
+                        <span>El ahorro programado de <strong id="calc-ahorro-total">$0.00</strong> será devuelto al
+                            socio al cancelar el crédito.</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" data-close-modal>Cancelar</button>
+            <button id="btn-calcular-credito" class="btn btn-info" type="button">
+                <i class="fas fa-calculator"></i>
+                Calcular
+            </button>
+            <button id="btn-confirmar-credito" class="btn btn-success" type="button" disabled>
+                <i class="fas fa-check"></i>
+                Confirmar y Crear Crédito
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos específicos de Solicitud de Crédito */
+    .estado-tabs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .estado-tab {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        background: var(--gray-800);
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        color: var(--gray-400);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .estado-tab:hover {
+        border-color: var(--border-color-hover);
+        color: var(--white);
+    }
+
+    .estado-tab.active {
+        background: rgba(212, 175, 55, 0.15);
+        border-color: var(--gold);
+        color: var(--gold);
+    }
+
+    .estado-count {
+        padding: 0.125rem 0.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 9999px;
+        font-size: 0.75rem;
+    }
+
+    .estado-tab.active .estado-count {
+        background: rgba(212, 175, 55, 0.3);
+    }
+
+    /* Badges de estado */
+    .badge-pendiente {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--warning-light);
+    }
+
+    .badge-aprobada {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--success-light);
+    }
+
+    .badge-colocada {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--info-light);
+    }
+
+    .badge-anulada {
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--error-light);
+    }
+
+    /* Estilos del Modal Conceder Crédito */
+    .btn-success {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-success:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        transform: translateY(-1px);
+    }
+
+    .btn-success:disabled {
+        background: var(--gray-600);
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .credito-section {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--gold);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .credito-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .credito-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .credito-info-item label {
+        font-size: 0.75rem;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .credito-info-item span {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .form-grid-credito {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .form-hint {
+        font-size: 0.75rem;
+        color: var(--gray-400);
+        margin-top: 0.25rem;
+    }
+
+    .credito-resumen-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .resumen-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .resumen-card.highlight {
+        background: rgba(212, 175, 55, 0.1);
+        border-color: var(--gold);
+    }
+
+    .resumen-label {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .resumen-value {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .resumen-card.highlight .resumen-value {
+        color: var(--gold);
+    }
+
+    .alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .alert-info {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--info-light);
+    }
+
+    .alert i {
+        margin-top: 0.125rem;
+    }
+
+    .form-label.required::after {
+        content: ' *';
+        color: var(--error-light);
+    }
+</style>

@@ -1,0 +1,355 @@
+/**
+ * INKA CORP - Estilos del Módulo de Solicitud de Crédito
+ */
+
+/* ==========================================
+   TABLA DE SOLICITUDES
+   ========================================== */
+.fecha-solicitud {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    font-size: 0.85rem;
+}
+
+.fecha-solicitud i {
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+
+.monto-cell {
+    font-weight: 600;
+    color: var(--gold);
+}
+
+/* ==========================================
+   MODAL VER SOLICITUD
+   ========================================== */
+.solicitud-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.solicitud-fecha .label,
+.solicitud-estado .label {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.375rem;
+}
+
+.solicitud-fecha .fecha-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.solicitud-fecha .fecha-value i {
+    color: var(--gold);
+}
+
+/* Monto Destacado */
+.monto-destacado {
+    background: linear-gradient(135deg, rgba(11, 78, 50, 0.2) 0%, rgba(11, 78, 50, 0.08) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.monto-destacado .monto-label {
+    font-size: 0.8rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+}
+
+.monto-destacado .monto-valor {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* Secciones de Datos */
+.seccion-datos {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.seccion-datos:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.seccion-titulo {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.seccion-titulo i {
+    font-size: 0.9rem;
+}
+
+.datos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.dato-item {
+    min-width: 0;
+}
+
+.dato-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.dato-label {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+.dato-valor {
+    font-size: 0.95rem;
+    color: var(--white);
+    word-break: break-word;
+}
+
+/* ==========================================
+   GALERÍA DE FOTOS
+   ========================================== */
+.fotos-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.75rem;
+}
+
+.foto-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: var(--gray-800);
+}
+
+.foto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.foto-item:hover img {
+    transform: scale(1.05);
+}
+
+.foto-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.375rem 0.5rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: #fff;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.foto-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 78, 50, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.foto-overlay i {
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.foto-item:hover .foto-overlay {
+    opacity: 1;
+}
+
+/* ==========================================
+   MODAL DE IMAGEN (LIGHTBOX)
+   ========================================== */
+.image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.image-modal.hidden {
+    display: none;
+}
+
+.image-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+.image-modal-label {
+    margin-top: 1rem;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.image-modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.image-modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* ==========================================
+   BADGES DE ESTADO
+   ========================================== */
+.badge-pendiente {
+    background: rgba(245, 158, 11, 0.15);
+    color: #F59E0B;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-aprobada {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-colocada {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3B82F6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-anulada {
+    background: rgba(239, 68, 68, 0.15);
+    color: #EF4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 640px) {
+    .datos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fotos-galeria {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .solicitud-header-info {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   TEMA CLARO
+   ========================================== */
+[data-theme="light"] .fecha-solicitud {
+    color: var(--primary);
+}
+
+[data-theme="light"] .monto-cell {
+    color: var(--primary);
+}
+
+[data-theme="light"] .solicitud-fecha .fecha-value {
+    color: var(--primary);
+}
+
+[data-theme="light"] .monto-destacado {
+    background: linear-gradient(135deg, rgba(11, 78, 50, 0.12) 0%, rgba(11, 78, 50, 0.05) 100%);
+}
+
+[data-theme="light"] .monto-destacado .monto-valor {
+    color: var(--primary);
+}
+
+[data-theme="light"] .seccion-titulo {
+    color: var(--primary);
+}
+
+[data-theme="light"] .dato-valor {
+    color: var(--gray-300);
+}
+
+[data-theme="light"] .foto-item {
+    background: var(--gray-800);
+    border-color: rgba(11, 78, 50, 0.15);
+}

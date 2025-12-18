@@ -1,0 +1,574 @@
+/**
+ * INKA CORP - Estilos del Módulo de Socios
+ * Vista de tarjetas con filtros y búsqueda
+ */
+
+/* ==========================================
+   FILTROS Y BÚSQUEDA
+   ========================================== */
+.socios-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 280px;
+    max-width: 500px;
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-500);
+    font-size: 1rem;
+}
+
+.search-input-socios {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 2.75rem;
+    background: var(--gray-800);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    color: var(--white);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.search-input-socios:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 78, 50, 0.15);
+}
+
+.search-input-socios::placeholder {
+    color: var(--gray-500);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--gray-800);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    color: var(--gray-400);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(11, 78, 50, 0.1);
+    color: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--gold);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(11, 78, 50, 0.3);
+}
+
+.filter-btn i {
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   CONTADOR DE RESULTADOS
+   ========================================== */
+.socios-count {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    color: var(--gray-400);
+    font-size: 0.875rem;
+}
+
+.socios-count span {
+    font-weight: 500;
+}
+
+/* ==========================================
+   GRID DE TARJETAS
+   ========================================== */
+.socios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+}
+
+/* ==========================================
+   TARJETA DE SOCIO
+   ========================================== */
+.socio-card {
+    background: var(--gray-800);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.socio-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(11, 78, 50, 0.2);
+}
+
+/* Header de la tarjeta con gradiente */
+.socio-card-header {
+    background: linear-gradient(135deg, #4AA3DF 0%, #2B7BBE 50%, var(--primary) 100%);
+    padding: 1.25rem 1.5rem;
+    position: relative;
+}
+
+.socio-card-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.socio-card-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Contenido de la tarjeta */
+.socio-card-content {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.socio-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.socio-info-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    background: rgba(11, 78, 50, 0.08);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    color: var(--gray-300);
+}
+
+.socio-info-item i {
+    color: var(--primary-light);
+    font-size: 0.9rem;
+}
+
+.socio-info-item.whatsapp {
+    color: #25D366;
+}
+
+.socio-info-item.whatsapp i {
+    color: #25D366;
+}
+
+/* Calificación */
+.socio-card-rating {
+    text-align: right;
+}
+
+.rating-label {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+.rating-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-300);
+}
+
+.rating-value span {
+    color: var(--gray-500);
+    font-weight: 400;
+}
+
+/* Footer con badge de crédito */
+.socio-card-footer {
+    padding: 0;
+}
+
+.credit-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.credit-badge.con-credito {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #FFFFFF;
+}
+
+.credit-badge.sin-credito {
+    background: linear-gradient(135deg, var(--gray-600) 0%, var(--gray-700) 100%);
+    color: var(--gray-300);
+}
+
+/* ==========================================
+   ESTADOS VACÍOS Y CARGA
+   ========================================== */
+.socios-loading {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    color: var(--gray-400);
+}
+
+.socios-loading i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.socios-loading p {
+    font-size: 1rem;
+}
+
+.socios-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.socios-empty i {
+    font-size: 4rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+}
+
+.socios-empty p {
+    color: var(--gray-400);
+    font-size: 1.1rem;
+}
+
+/* ==========================================
+   TEMA CLARO
+   ========================================== */
+[data-theme="light"] .search-input-socios {
+    background: #FFFFFF;
+    border-color: rgba(11, 78, 50, 0.2);
+    color: var(--gray-300);
+}
+
+[data-theme="light"] .search-input-socios:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 78, 50, 0.12);
+}
+
+[data-theme="light"] .filter-btn {
+    background: #FFFFFF;
+    border-color: rgba(11, 78, 50, 0.15);
+    color: var(--gray-500);
+}
+
+[data-theme="light"] .filter-btn:hover {
+    background: rgba(11, 78, 50, 0.06);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+[data-theme="light"] .filter-btn.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--gold);
+}
+
+[data-theme="light"] .socio-card {
+    background: #FFFFFF;
+    border-color: rgba(11, 78, 50, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .socio-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(11, 78, 50, 0.15);
+}
+
+[data-theme="light"] .socio-info-item {
+    background: rgba(11, 78, 50, 0.06);
+    color: var(--gray-400);
+}
+
+[data-theme="light"] .rating-value {
+    color: var(--primary);
+}
+
+[data-theme="light"] .credit-badge.sin-credito {
+    background: linear-gradient(135deg, #94A3B8 0%, #64748B 100%);
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    .socios-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+    .filter-buttons {
+        justify-content: center;
+    }
+
+    .socios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .socio-card-content {
+        flex-direction: column;
+    }
+
+    .socio-card-rating {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-btn {
+        padding: 0.625rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .filter-btn span {
+        display: none;
+    }
+
+    .socio-card-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .socio-card-name {
+        font-size: 1rem;
+    }
+
+    .socio-card-content {
+        padding: 1rem 1.25rem;
+    }
+}
+
+/* ==========================================
+   MODAL DE OPCIONES DEL SOCIO
+   ========================================== */
+.socio-options-card {
+    max-width: 400px;
+    padding: 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.options-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.options-header h3 {
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.options-header p {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.options-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--gray-800);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    color: var(--white);
+}
+
+.option-btn:hover {
+    background: rgba(11, 78, 50, 0.15);
+    border-color: var(--primary);
+    transform: translateX(4px);
+}
+
+.option-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgba(11, 78, 50, 0.2) 0%, rgba(11, 78, 50, 0.1) 100%);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.option-icon i {
+    font-size: 1.25rem;
+    color: var(--primary-light);
+}
+
+.option-icon.pdf {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);
+}
+
+.option-icon.pdf i {
+    color: #EF4444;
+}
+
+.option-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.option-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.option-desc {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+}
+
+.option-btn>i:last-child {
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    transition: transform 0.3s ease;
+}
+
+.option-btn:hover>i:last-child {
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.options-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+/* ==========================================
+   PDF LOADING OVERLAY
+   ========================================== */
+.pdf-loading {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.pdf-loading-content {
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.pdf-loading-content i {
+    font-size: 3rem;
+    color: var(--primary-light);
+    margin-bottom: 1.5rem;
+}
+
+.pdf-loading-content p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.pdf-loading-content span {
+    font-size: 0.9rem;
+    color: var(--gray-400);
+}
+
+/* ==========================================
+   TEMA CLARO - MODAL OPCIONES
+   ========================================== */
+[data-theme="light"] .option-btn {
+    background: #FFFFFF;
+    border-color: rgba(11, 78, 50, 0.15);
+}
+
+[data-theme="light"] .option-btn:hover {
+    background: rgba(11, 78, 50, 0.08);
+    border-color: var(--primary);
+}
+
+[data-theme="light"] .option-title {
+    color: var(--primary);
+}
+
+[data-theme="light"] .options-footer {
+    background: rgba(11, 78, 50, 0.03);
+}
